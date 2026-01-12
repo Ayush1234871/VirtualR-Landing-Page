@@ -21,9 +21,19 @@ const Navbar = () => {
                     <ul className="hidden lg:flex ml-14 space-x-12">
                         {navItems.map((item, index) => (
                             <li key={index}>
-                                <a href={item.href}>{item.label}</a>
+                                <button
+                                    onClick={() => {
+                                        const section = document.getElementById(item.id);
+                                        if (section) {
+                                            section.scrollIntoView({ behavior: "smooth" });
+                                        }
+                                    }}
+                                >
+                                    {item.label}
+                                </button>
                             </li>
                         ))}
+
                     </ul>
                     <div className="hidden lg:flex justify-center space-x-12 items-center">
                         <a href="#" className="py-2 px-3 border rounded-md">
